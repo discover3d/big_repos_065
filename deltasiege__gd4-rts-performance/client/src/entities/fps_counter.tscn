@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://pl18e4qndics"]
+
+[ext_resource type="Script" path="res://entities/fps_counter.gd" id="1_is1ih"]
+
+[node name="FpsCounter" type="Label"]
+script = ExtResource("1_is1ih")

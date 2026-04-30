@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://cqryvt4naihst"]
+
+[ext_resource type="PackedScene" uid="uid://pl18e4qndics" path="res://entities/fps_counter.tscn" id="1_bb7ox"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xu4gv"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_ur1mj"]
+sky_material = SubResource("ProceduralSkyMaterial_xu4gv")
+
+[sub_resource type="Environment" id="Environment_obhjf"]
+background_mode = 2
+sky = SubResource("Sky_ur1mj")
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ryqdn"]
+albedo_color = Color(0.2, 0.0966667, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_x4wws"]
+size = Vector2(1, 1)
+
+[node name="Shader" type="Node3D"]
+
+[node name="FpsCounter" parent="." instance=ExtResource("1_bb7ox")]
+
+[node name="World" type="Node" parent="."]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="World"]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 10, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World"]
+environment = SubResource("Environment_obhjf")
+
+[node name="CamRig" type="Node3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="World/CamRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 100)
+
+[node name="Ground" type="MeshInstance3D" parent="World"]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_ryqdn")
+mesh = SubResource("PlaneMesh_x4wws")
+skeleton = NodePath("../..")

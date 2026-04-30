@@ -1,0 +1,4 @@
+[submodule "addons/wip/godot-cpp"]
+	path = server/addons/wip/godot-cpp
+	url = https://github.com/godotengine/godot-cpp
+	branch = 4.2

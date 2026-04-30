@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://e7begysoqyli"]
+
+[ext_resource type="CapsuleMesh" uid="uid://dfy8cxmr2qub7" path="res://entities/unit_mesh.tres" id="1_f1lvi"]
+
+[node name="CPPUnit" type="Unit"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = ExtResource("1_f1lvi")
+skeleton = NodePath("")

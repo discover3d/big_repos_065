@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://dlonp3n0pfok5"]
+
+[ext_resource type="CapsuleMesh" uid="uid://dfy8cxmr2qub7" path="res://entities/unit_mesh.tres" id="1_8ckg0"]
+
+[node name="NodeUnit" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = ExtResource("1_8ckg0")

@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3 uid="uid://b2qc2kjg72x11"]
+
+[ext_resource type="Script" path="res://entities/spawner.gd" id="1_fu6bs"]
+[ext_resource type="PackedScene" uid="uid://0qk3aj23o2d5" path="res://entities/node_unit.tscn" id="2_0hnvp"]
+[ext_resource type="Script" path="res://entities/dictionary_spawner.gd" id="3_ej60q"]
+[ext_resource type="Script" path="res://entities/fps_counter.gd" id="3_svgxd"]
+[ext_resource type="Script" path="res://entities/array_spawner.gd" id="4_jggjq"]
+
+[node name="Root" type="Node3D"]
+
+[node name="World" type="Node" parent="."]
+
+[node name="Node Spawner" type="Node3D" parent="World"]
+script = ExtResource("1_fu6bs")
+unit_template = ExtResource("2_0hnvp")
+
+[node name="Dictionary Spawner" type="Node" parent="World"]
+script = ExtResource("3_ej60q")
+active = false
+
+[node name="Array Spawner" type="Node" parent="World"]
+script = ExtResource("4_jggjq")
+active = false
+
+[node name="FPSCounter" type="Node" parent="."]
+script = ExtResource("3_svgxd")
